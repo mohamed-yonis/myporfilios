@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    scroll-behavior: smooth;
+  }
+
+  html {
+    scroll-padding-top: 5rem; /* offset for the sticky nav when anchor-scrolling */
+  }
+
+  body {
+    @apply bg-base-900 text-ink font-sans antialiased;
+  }
+
+  /* Visible focus states for keyboard users (accessibility) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent-400 ring-offset-2 ring-offset-base-900 rounded-sm;
+  }
+
+  ::selection {
+    @apply bg-accent/40 text-white;
+  }
+
+  /* Honor reduced-motion: disable smooth scroll + decorative animation */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-20 sm:py-24 scroll-mt-20;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent-400;
+  }
+
+  .section-title {
+    @apply mt-3 font-display text-3xl font-bold text-ink sm:text-4xl;
+  }
+
+  .section-lead {
+    @apply mt-4 max-w-2xl text-base leading-relaxed text-ink-muted;
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-base-700/70 shadow-card backdrop-blur-sm;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-base-900 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-600 hover:-translate-y-0.5 shadow-glow;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line bg-base-700 text-ink hover:border-accent-400/60 hover:text-white hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-muted hover:text-white;
+  }
+
+  .nav-link {
+    @apply relative rounded-md px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:text-white;
+  }
+
+  .nav-link.is-active {
+    @apply text-white;
+  }
+
+  .nav-link.is-active::after {
+    content: "";
+    @apply absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-accent;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-base-600/60 px-3 py-1 text-xs font-medium text-ink-muted;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-line bg-base-800 px-4 py-3 text-sm text-ink placeholder:text-ink-faint transition-colors focus:border-accent-400 focus:outline-none;
+  }
+
+  .field-input.has-error {
+    @apply border-red-500/70 focus:border-red-500;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-400 via-accent to-violet bg-clip-text text-transparent;
+  }
+
+  /* Scroll-reveal: hidden until .is-visible is added by the IntersectionObserver */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
